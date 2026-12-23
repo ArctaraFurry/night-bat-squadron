@@ -77,7 +77,8 @@
       m.stats.height, m.stats.weight, m.stats.bf, m.stats.bmi, m.stats.wingspan,
       m.date,
       m.avengers ? ('양자영역 어벤져스 ' + m.avengers.weapon + ' ' + m.avengers.motif) : '',
-      m.founder ? '창설 5인방' : ''
+      m.founder ? '창설 5인방' : '',
+      m.groupLabel || '', m.group === 'steel' ? '스틸 베일 steel veil' : ''
     ].map(clean).join(' ').toLowerCase();
   });
 
@@ -122,12 +123,14 @@
     var cnt223 = members.filter(function (m) { return m.stats.height === '223cm'; }).length;
     var cnt160 = members.filter(function (m) { return m.stats.height === '160cm'; }).length;
     var cntTri = members.filter(function (m) { return /세눈박이|오드아이/.test(m.eyes); }).length;
+    var cntSteel = members.filter(isSteel).length;
     var chips = [
       ['223cm 고정 라인업', cnt223],
       ['160cm 전선 라인업', cnt160],
       ['세눈박이 오드아이', cntTri],
       ['창설 5인방', founders.length],
-      ['양자영역 어벤져스 8인방', avengers.length]
+      ['양자영역 어벤져스 8인방', avengers.length],
+      ['🛡️ 스틸 베일', cntSteel]
     ];
     lineup.innerHTML = chips.map(function (c) {
       return '<span class="lineup-chip"><b>' + c[1] + '</b>명 · ' + esc(c[0]) + '</span>';
@@ -178,13 +181,15 @@
   }
 
   /* ---------------------------------------------------------------- archive */
+  function isSteel(m) { return m.group === 'steel' || m.category === 'steel'; }
   var FILTERS = [
     { key: 'all', label: '전체', test: function () { return true; } },
+    { key: 'steel', label: '🛡️ 스틸 베일', test: function (m) { return isSteel(m); } },
     { key: 'avengers', label: '양자영역 어벤져스', test: function (m) { return !!m.avengers; } },
     { key: 'founders', label: '창설 5인방', test: function (m) { return m.founder; } },
     { key: 'tall223', label: '223cm 고정', test: function (m) { return m.stats.height === '223cm'; } },
     { key: 'front160', label: '160cm 전선', test: function (m) { return m.stats.height === '160cm'; } },
-    { key: 'other', label: '그 외 라인업', test: function (m) { return !(m.avengers || m.founder || m.stats.height === '223cm' || m.stats.height === '160cm'); } }
+    { key: 'other', label: '그 외 라인업', test: function (m) { return !(isSteel(m) || m.avengers || m.founder || m.stats.height === '223cm' || m.stats.height === '160cm'); } }
   ];
 
   var state = { query: '', filter: 'all', sort: 'newest', limit: 24 };
@@ -234,6 +239,7 @@
   }
 
   function badgeHtml(m) {
+    if (isSteel(m)) return '<span class="mc-badge steel">🛡️ 스틸 베일</span>';
     if (m.avengers) return '<span class="mc-badge">어벤져스</span>';
     if (m.founder) return '<span class="mc-badge founder">창설 5인</span>';
     return '';
@@ -309,6 +315,14 @@
     state.limit += 24;
     renderGrid();
   });
+  document.querySelectorAll('[data-quick-filter]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      state.filter = a.getAttribute('data-quick-filter');
+      state.limit = 24;
+      renderChips();
+      renderGrid();
+    });
+  });
 
   function cardClick(e) {
     var card = e.target.closest('.member-card');
@@ -374,7 +388,7 @@
   function fillModal(m) {
     currentId = m.id;
     var slides = modalSlides(m);
-    modalEyebrow.textContent = (m.avengers ? '양자영역 어벤져스 8인방' : m.founder ? '창설 5인방' : 'NIGHT-BAT SPECIAL SQUADRON') + ' · ' + fullDate(m.date);
+    modalEyebrow.textContent = (isSteel(m) ? '🛡️ 스틸 베일' : m.avengers ? '양자영역 어벤져스 8인방' : m.founder ? '창설 5인방' : 'NIGHT-BAT SPECIAL SQUADRON') + ' · ' + fullDate(m.date);
     modalTitle.textContent = m.ko;
     modalEn.textContent = m.en;
     if (modalRole) {

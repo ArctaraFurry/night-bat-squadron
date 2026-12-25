@@ -501,7 +501,11 @@
   function stepModal(dir) {
     var idx = modalList.indexOf(currentId);
     var next = modalList[idx + dir];
-    if (next) fillModal(byId[next]);
+    if (next) {
+      fillModal(byId[next]);
+      var inner = modal.querySelector('.modal-inner');
+      if (inner) inner.scrollTop = 0;
+    }
   }
   modalPrev && modalPrev.addEventListener('click', function () { stepModal(-1); });
   modalNext && modalNext.addEventListener('click', function () { stepModal(1); });

@@ -508,7 +508,68 @@
   modalClose && modalClose.addEventListener('click', function () { modal.close(); });
   modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
   modal.addEventListener('close', function () {
+    closeLightbox();
     if (!groupModal.open) document.body.classList.remove('modal-open');
+  });
+
+  /* ---------------------------------------------------------------- lightbox */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxScroll = document.getElementById('lightboxScroll');
+  var lightboxStage = document.getElementById('lightboxStage');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCap = document.getElementById('lightboxCap');
+  var lightboxClose = document.getElementById('lightboxClose');
+  var lightboxZoom = document.getElementById('lightboxZoom');
+
+  function setLightboxFit(isFit) {
+    if (!lightbox) return;
+    lightbox.classList.toggle('is-fit', !!isFit);
+    if (lightboxZoom) lightboxZoom.textContent = isFit ? '원본 크기 (100%)' : '화면에 맞추기';
+  }
+  function openLightbox(src, alt, cap) {
+    if (!lightbox || !src) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    if (lightboxCap) lightboxCap.textContent = cap || '';
+    setLightboxFit(false);
+    if (lightboxScroll) { lightboxScroll.scrollTop = 0; lightboxScroll.scrollLeft = 0; }
+    if (typeof lightbox.showModal === 'function') {
+      if (!lightbox.open) lightbox.showModal();
+    } else {
+      lightbox.setAttribute('open', '');
+    }
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    if (typeof lightbox.close === 'function') { if (lightbox.open) lightbox.close(); }
+    else lightbox.removeAttribute('open');
+  }
+  if (modalMainImg) {
+    modalMainImg.setAttribute('tabindex', '0');
+    modalMainImg.setAttribute('role', 'button');
+    modalMainImg.setAttribute('aria-label', '일러스트 원본 크기로 보기');
+    modalMainImg.addEventListener('click', function () {
+      openLightbox(modalMainImg.currentSrc || modalMainImg.src, modalMainImg.alt, modalMainCap ? modalMainCap.textContent : '');
+    });
+    modalMainImg.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(modalMainImg.currentSrc || modalMainImg.src, modalMainImg.alt, modalMainCap ? modalMainCap.textContent : '');
+      }
+    });
+  }
+  lightboxClose && lightboxClose.addEventListener('click', closeLightbox);
+  lightboxZoom && lightboxZoom.addEventListener('click', function () { setLightboxFit(!lightbox.classList.contains('is-fit')); });
+  lightboxImg && lightboxImg.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setLightboxFit(!lightbox.classList.contains('is-fit'));
+  });
+  lightbox && lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox || e.target === lightboxScroll || e.target === lightboxStage) closeLightbox();
+  });
+  lightbox && lightbox.addEventListener('close', function () {
+    setLightboxFit(false);
+    if (modal.open && modalMainImg) modalMainImg.focus();
   });
 
   /* ------------------------------------------------------------- group modal */

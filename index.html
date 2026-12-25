@@ -243,6 +243,18 @@
     </div>
   </dialog>
 
+  <!-- ============ ORIGINAL-SIZE LIGHTBOX ============ -->
+  <dialog id="lightbox" class="lightbox" aria-label="원본 크기 이미지 보기">
+    <div class="lightbox-scroll" id="lightboxScroll">
+      <div class="lightbox-stage" id="lightboxStage">
+        <img id="lightboxImg" alt="" />
+      </div>
+    </div>
+    <button class="lightbox-zoom" id="lightboxZoom" type="button" aria-label="화면에 맞추기 또는 원본 크기 전환">화면에 맞추기</button>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="원본 크기 보기 닫기">✕</button>
+    <p class="lightbox-cap" id="lightboxCap"></p>
+  </dialog>
+
   <!-- ============ GROUP MODAL ============ -->
   <dialog id="groupModal" class="modal group-dialog" aria-labelledby="groupTitle">
     <div class="group-inner">

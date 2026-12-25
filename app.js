@@ -68,6 +68,12 @@
   var idOrder = {};
   members.forEach(function (m, i) { idOrder[m.id] = i; });
 
+  // 고유 번호: member.number 우선, 없으면 전체 개수 기준 역순(#271 → #1)
+  var numOf = {};
+  members.forEach(function (m, i) {
+    numOf[m.id] = (typeof m.number === 'number' && m.number > 0) ? m.number : members.length - i;
+  });
+
   var haystack = {};
   members.forEach(function (m) {
     haystack[m.id] = [
@@ -159,6 +165,7 @@
       return '<article class="avenger-card" data-id="' + esc(m.id) + '">' +
         '<div class="av-media" data-open="' + esc(m.id) + '">' +
           '<img src="' + esc(imgUrl(m.img)) + '" alt="' + esc(m.ko) + ' — ' + esc(av.weapon || '') + ' 일러스트" loading="lazy" decoding="async" />' +
+          '<span class="mc-num" aria-hidden="true">#' + numOf[m.id] + '</span>' +
           '<span class="av-code">' + esc(av.code || 'AVENGER') + '</span>' +
         '</div>' +
         '<div class="av-body">' +
@@ -257,6 +264,7 @@
     return '<article class="member-card" data-id="' + esc(m.id) + '" tabindex="0" role="button" aria-label="' + esc(m.ko) + ' (' + esc(m.en) + ') 프로필 보기">' +
       '<div class="mc-media">' +
         '<img src="' + esc(imgUrl(m.img)) + '" alt="' + esc(m.ko) + ' 일러스트" loading="lazy" decoding="async" />' +
+        '<span class="mc-num">#' + numOf[m.id] + '</span>' +
         badgeHtml(m) +
         '<span class="mc-date">' + esc(shortDate(m.date)) + '</span>' +
       '</div>' +
@@ -394,7 +402,7 @@
   function fillModal(m) {
     currentId = m.id;
     var slides = modalSlides(m);
-    modalEyebrow.textContent = (isSteel(m) ? '🛡️ 스틸 베일' : isXmen(m) ? '🃏 엑스맨 유니버스' : m.avengers ? '양자영역 어벤져스 8인방' : m.founder ? '창설 5인방' : 'NIGHT-BAT SPECIAL SQUADRON') + ' · ' + fullDate(m.date);
+    modalEyebrow.textContent = '#' + numOf[m.id] + ' · ' + (isSteel(m) ? '🛡️ 스틸 베일' : isXmen(m) ? '🃏 엑스맨 유니버스' : m.avengers ? '양자영역 어벤져스 8인방' : m.founder ? '창설 5인방' : 'NIGHT-BAT SPECIAL SQUADRON') + ' · ' + fullDate(m.date);
     modalTitle.textContent = m.ko;
     modalEn.textContent = m.en;
     if (modalRole) {

@@ -31,7 +31,7 @@
   --glow-2: rgba(167, 139, 250, 0.20);
   --glow-3: rgba(251, 191, 36, 0.08);
   --star: rgba(226, 232, 240, 0.5);
-  --head-h: 109px;
+  --head-h: 104px;
 }
 
 html[data-theme="light"] {
@@ -129,8 +129,17 @@ h1, h2, h3, h4, p { margin-top: 0; }
 html[data-theme="light"] .site-head { background: rgba(255, 255, 255, 0.82); }
 .head-inner { display: flex; flex-direction: column; gap: 8px; }
 .head-top { display: flex; align-items: center; gap: 18px; min-width: 0; }
-.head-tools { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.head-tools { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 0; }
 .head-tools .theme-toggle { flex-shrink: 0; }
+/* 헤더 대원 아카이브 검색 버튼 — 다크모드 토글 왼쪽 (히어로 퀵내비 버튼과 동일한 알약 스타일) */
+.head-search-link {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none;
+  font-size: 0.82rem; font-weight: 800; padding: 8px 15px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--panel); color: var(--text);
+  transition: border-color .15s ease, transform .15s ease, background .15s ease;
+}
+.head-search-link:hover { border-color: var(--accent); transform: translateY(-1px); }
+.head-search-link .qn-arrow { color: var(--accent); }
 .brand {
   display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
   flex-shrink: 0;
@@ -161,7 +170,7 @@ html[data-theme="light"] .site-head { background: rgba(255, 255, 255, 0.82); }
 .theme-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
 @media (max-width: 860px) {
   .nav-links { display: none; }
-  .head-tools .theme-toggle { margin-left: auto; }
+  .head-tools { justify-content: space-between; }
 }
 
 /* ============================ HERO ============================ */
@@ -359,20 +368,8 @@ html[data-theme="light"] .avenger-card { background: linear-gradient(180deg, #ff
 .sort-wrap select:focus { outline: none; border-color: var(--accent); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-/* 헤더 필터 칩 줄 — 다크모드 토글 왼쪽에서 가로 스크롤 */
-.head-tools .head-chips {
-  flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; align-items: center;
-  gap: 6px; overflow-x: auto; overflow-y: hidden;
-  padding: 2px 2px 5px; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
-  -webkit-overflow-scrolling: touch;
-}
-.head-tools .head-chips::-webkit-scrollbar { height: 4px; }
-.head-tools .head-chips::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
-.head-tools .head-chips .chip {
-  flex: 0 0 auto; white-space: nowrap; padding: 7px 12px; font-size: 0.8rem;
-}
-.head-tools .head-chips .chip b { font-size: 0.72rem; }
-.head-tools .head-chips .chip:hover { transform: none; }
+/* 대원 아카이브 검색 툴바 안 필터 칩 줄 */
+.archive-chips { align-items: center; }
 .chip {
   cursor: pointer; font-size: 0.82rem; font-weight: 800; padding: 9px 14px; border-radius: 999px;
   border: 1px solid var(--border-strong); background: var(--panel-solid); color: var(--muted);

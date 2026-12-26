@@ -351,6 +351,39 @@
     });
   });
 
+  /* 헤더 ‘대원 아카이브 검색 →’ — 아카이브 섹션으로 이동한 뒤 검색창에 포커스 */
+  var headArchiveSearch = document.getElementById('headArchiveSearch');
+  headArchiveSearch && headArchiveSearch.addEventListener('click', function (e) {
+    e.preventDefault();
+    var arch = document.getElementById('archive');
+    var focusSearch = function () {
+      if (!searchInput) return;
+      try { searchInput.focus({ preventScroll: true }); } catch (err) { searchInput.focus(); }
+    };
+    if (arch) {
+      if (reduced) {
+        arch.scrollIntoView({ block: 'start' });
+        focusSearch();
+      } else {
+        var done = false;
+        var whenArrived = function () {
+          if (done) return;
+          done = true;
+          if ('onscrollend' in window) window.removeEventListener('scrollend', whenArrived);
+          focusSearch();
+        };
+        if ('onscrollend' in window) window.addEventListener('scrollend', whenArrived);
+        arch.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(whenArrived, 900);
+      }
+    } else {
+      focusSearch();
+    }
+    if (history.replaceState) {
+      try { history.replaceState(null, '', '#archive'); } catch (err) {}
+    }
+  });
+
   function cardClick(e) {
     var card = e.target.closest('.member-card');
     if (card) openMember(card.getAttribute('data-id'));

@@ -342,15 +342,6 @@
     state.limit += 24;
     renderGrid();
   });
-  document.querySelectorAll('[data-quick-filter]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      state.filter = a.getAttribute('data-quick-filter');
-      state.limit = 24;
-      renderChips();
-      renderGrid();
-    });
-  });
-
   /* 헤더 ‘대원 아카이브 검색 →’ — 필터를 전체로 되돌리고 검색어를 비운 뒤 아카이브로 이동 + 검색창 포커스 */
   var headArchiveSearch = document.getElementById('headArchiveSearch');
   headArchiveSearch && headArchiveSearch.addEventListener('click', function (e) {

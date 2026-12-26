@@ -384,6 +384,35 @@
     }
   });
 
+  /* 헤더 ‘메뉴 ▾’ 리스트형 드롭다운 — 열기/닫기 (항목 클릭·바깥 클릭·Escape) */
+  var headMenuBtn = document.getElementById('headMenuBtn');
+  var headMenuPanel = document.getElementById('headMenuPanel');
+  function setHeadMenu(open) {
+    if (!headMenuBtn || !headMenuPanel) return;
+    headMenuPanel.hidden = !open;
+    headMenuBtn.setAttribute('aria-expanded', String(open));
+  }
+  if (headMenuBtn && headMenuPanel) {
+    headMenuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setHeadMenu(headMenuPanel.hidden);
+    });
+    headMenuPanel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setHeadMenu(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (headMenuPanel.hidden) return;
+      if (headMenuBtn.contains(e.target) || headMenuPanel.contains(e.target)) return;
+      setHeadMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !headMenuPanel.hidden) {
+        setHeadMenu(false);
+        headMenuBtn.focus();
+      }
+    });
+  }
+
   function cardClick(e) {
     var card = e.target.closest('.member-card');
     if (card) openMember(card.getAttribute('data-id'));

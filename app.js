@@ -351,10 +351,17 @@
     });
   });
 
-  /* 헤더 ‘대원 아카이브 검색 →’ — 아카이브 섹션으로 이동한 뒤 검색창에 포커스 */
+  /* 헤더 ‘대원 아카이브 검색 →’ — 필터를 전체로 되돌리고 검색어를 비운 뒤 아카이브로 이동 + 검색창 포커스 */
   var headArchiveSearch = document.getElementById('headArchiveSearch');
   headArchiveSearch && headArchiveSearch.addEventListener('click', function (e) {
     e.preventDefault();
+    state.filter = 'all';
+    state.query = '';
+    state.limit = 24;
+    if (searchInput) searchInput.value = '';
+    if (clearSearch) clearSearch.classList.remove('is-visible');
+    renderChips();
+    renderGrid();
     var arch = document.getElementById('archive');
     var focusSearch = function () {
       if (!searchInput) return;

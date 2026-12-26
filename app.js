@@ -59,7 +59,7 @@
   }
 
   /* --------------------------------------------------------------- data prep */
-  var AVENGER_ORDER = ['엘리아엘', '로디엘', '토르엘', '네티엘', '스피엘', '브루엘', '파이엘', '블루엘'];
+  var AVENGER_ORDER = ['엘리아엘', '로디엘', '토르엘', '네티엘', '스피엘', '브루엘', '파이엘', '블루엘', '밸러'];
   var FOUNDER_ORDER = ['사마엘', '자하르', '라미엘', '아즈리엘', '아비엘'];
   var avengers = AVENGER_ORDER.map(function (n) { return members.filter(function (m) { return m.ko === n; })[0]; }).filter(Boolean);
   if (avengers.length === 0) avengers = members.filter(function (m) { return !!m.avengers; });
@@ -137,7 +137,7 @@
       ['160cm 전선 라인업', cnt160],
       ['세눈박이 오드아이', cntTri],
       ['창설 5인방', founders.length],
-      ['양자영역 어벤져스 8인방', avengers.length],
+      ['양자영역 어벤져스 9인방', avengers.length],
       ['🛡️ 스틸 베일', cntSteel],
       ['🃏 엑스맨 유니버스', cntXmen]
     ];
@@ -402,7 +402,7 @@
   function fillModal(m) {
     currentId = m.id;
     var slides = modalSlides(m);
-    modalEyebrow.textContent = '#' + numOf[m.id] + ' · ' + (isSteel(m) ? '🛡️ 스틸 베일' : isXmen(m) ? '🃏 엑스맨 유니버스' : m.avengers ? '양자영역 어벤져스 8인방' : m.founder ? '창설 5인방' : 'NIGHT-BAT SPECIAL SQUADRON') + ' · ' + fullDate(m.date);
+    modalEyebrow.textContent = '#' + numOf[m.id] + ' · ' + (isSteel(m) ? '🛡️ 스틸 베일' : isXmen(m) ? '🃏 엑스맨 유니버스' : m.avengers ? '양자영역 어벤져스 9인방' : m.founder ? '창설 5인방' : 'NIGHT-BAT SPECIAL SQUADRON') + ' · ' + fullDate(m.date);
     modalTitle.textContent = m.ko;
     modalEn.textContent = m.en;
     if (modalRole) {

@@ -59,11 +59,12 @@
   }
 
   /* --------------------------------------------------------------- data prep */
-  var AVENGER_ORDER = ['엘리아엘', '로디엘', '토르엘', '네티엘', '스피엘', '브루엘', '파이엘', '블루엘', '밸러'];
+  var AVENGER_ORDER = ['엘리아엘', '로디엘', '토르엘', '네티엘', '스피엘', '브루엘', '파이엘', '블루엘'];
   var FOUNDER_ORDER = ['사마엘', '자하르', '라미엘', '아즈리엘', '아비엘'];
   var avengers = AVENGER_ORDER.map(function (n) { return members.filter(function (m) { return m.ko === n; })[0]; }).filter(Boolean);
   if (avengers.length === 0) avengers = members.filter(function (m) { return !!m.avengers; });
   var founders = FOUNDER_ORDER.map(function (n) { return members.filter(function (m) { return m.ko === n; })[0]; }).filter(Boolean);
+  var youngAvengers = members.filter(function (m) { return !!(m && (m.youngAvengers || m.group === 'young-avengers')); });
 
   var idOrder = {};
   members.forEach(function (m, i) { idOrder[m.id] = i; });
@@ -83,6 +84,7 @@
       m.stats.height, m.stats.weight, m.stats.bf, m.stats.bmi, m.stats.wingspan,
       m.date,
       m.avengers ? ('양자영역 어벤져스 ' + m.avengers.weapon + ' ' + m.avengers.motif) : '',
+      m.youngAvengers ? ('영어벤져스 young avengers ' + m.youngAvengers.weapon + ' ' + m.youngAvengers.motif) : '',
       m.founder ? '창설 5인방' : '',
       m.groupLabel || '', m.group === 'steel' ? '스틸 베일 steel veil' : '',
       m.group === 'xmen' ? '엑스맨 유니버스 xmen 갬빗 gambit' : ''
@@ -94,6 +96,7 @@
     DATA.stats.members,
     DATA.stats.images,
     avengers.length,
+    youngAvengers.length,
     groups.length
   ];
   var statEls = document.querySelectorAll('#heroStats .stat .num');
@@ -137,7 +140,8 @@
       ['160cm 전선 라인업', cnt160],
       ['세눈박이 오드아이', cntTri],
       ['창설 5인방', founders.length],
-      ['양자영역 어벤져스 9인방', avengers.length],
+      ['양자영역 어벤져스 8인방', avengers.length],
+      ['영어벤져스 (Young Avengers)', youngAvengers.length],
       ['🛡️ 스틸 베일', cntSteel],
       ['🃏 엑스맨 유니버스', cntXmen]
     ];
@@ -193,15 +197,17 @@
   /* ---------------------------------------------------------------- archive */
   function isSteel(m) { return m.group === 'steel' || m.category === 'steel'; }
   function isXmen(m) { return m.group === 'xmen' || m.category === 'xmen' || !!m.xmen; }
+  function isYoungAvenger(m) { return !!(m && (m.youngAvengers || m.group === 'young-avengers')); }
   var FILTERS = [
     { key: 'all', label: '전체', test: function () { return true; } },
     { key: 'steel', label: '🛡️ 스틸 베일', test: function (m) { return isSteel(m); } },
     { key: 'xmen', label: '🃏 엑스맨 유니버스', test: function (m) { return isXmen(m); } },
     { key: 'avengers', label: '양자영역 어벤져스', test: function (m) { return !!m.avengers; } },
+    { key: 'youngavengers', label: '영어벤져스', test: function (m) { return isYoungAvenger(m); } },
     { key: 'founders', label: '창설 5인방', test: function (m) { return m.founder; } },
     { key: 'tall223', label: '223cm 고정', test: function (m) { return m.stats.height === '223cm'; } },
     { key: 'front160', label: '160cm 전선', test: function (m) { return m.stats.height === '160cm'; } },
-    { key: 'other', label: '그 외 라인업', test: function (m) { return !(isSteel(m) || isXmen(m) || m.avengers || m.founder || m.stats.height === '223cm' || m.stats.height === '160cm'); } }
+    { key: 'other', label: '그 외 라인업', test: function (m) { return !(isSteel(m) || isXmen(m) || m.avengers || isYoungAvenger(m) || m.founder || m.stats.height === '223cm' || m.stats.height === '160cm'); } }
   ];
 
   var state = { query: '', filter: 'all', sort: 'newest', limit: 24 };
@@ -218,11 +224,13 @@
     return members.filter(f.test).length;
   }
   function renderChips() {
+    var prevScroll = chipsBox ? chipsBox.scrollLeft : 0;
     chipsBox.innerHTML = FILTERS.map(function (f) {
       var active = f.key === state.filter;
       return '<button class="chip' + (active ? ' is-active' : '') + '" type="button" data-filter="' + f.key + '" aria-pressed="' + active + '">' +
         esc(f.label) + ' <b>' + filterCount(f) + '</b></button>';
     }).join('');
+    if (chipsBox) chipsBox.scrollLeft = prevScroll;
   }
   function numOf(v) { var n = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
 
@@ -254,6 +262,7 @@
     if (isSteel(m)) return '<span class="mc-badge steel">🛡️ 스틸 베일</span>';
     if (isXmen(m)) return '<span class="mc-badge xmen">🃏 엑스맨 유니버스</span>';
     if (m.avengers) return '<span class="mc-badge">어벤져스</span>';
+    if (isYoungAvenger(m)) return '<span class="mc-badge young">영어벤져스</span>';
     if (m.founder) return '<span class="mc-badge founder">창설 5인</span>';
     return '';
   }
@@ -324,6 +333,10 @@
     state.limit = 24;
     renderChips();
     renderGrid();
+    var arch = document.getElementById('archive');
+    if (arch && arch.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      arch.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
   });
   loadMore && loadMore.addEventListener('click', function () {
     state.limit += 24;
@@ -402,7 +415,7 @@
   function fillModal(m) {
     currentId = m.id;
     var slides = modalSlides(m);
-    modalEyebrow.textContent = '#' + numOf[m.id] + ' · ' + (isSteel(m) ? '🛡️ 스틸 베일' : isXmen(m) ? '🃏 엑스맨 유니버스' : m.avengers ? '양자영역 어벤져스 9인방' : m.founder ? '창설 5인방' : 'NIGHT-BAT SPECIAL SQUADRON') + ' · ' + fullDate(m.date);
+    modalEyebrow.textContent = '#' + numOf[m.id] + ' · ' + (isSteel(m) ? '🛡️ 스틸 베일' : isXmen(m) ? '🃏 엑스맨 유니버스' : m.avengers ? '양자영역 어벤져스 8인방' : isYoungAvenger(m) ? '영어벤져스 (Young Avengers)' : m.founder ? '창설 5인방' : 'NIGHT-BAT SPECIAL SQUADRON') + ' · ' + fullDate(m.date);
     modalTitle.textContent = m.ko;
     modalEn.textContent = m.en;
     if (modalRole) {
@@ -413,12 +426,13 @@
     var tags = (m.tags || []).slice();
     modalTags.innerHTML = tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
 
-    if (m.avengers) {
+    var avBox = m.avengers || m.youngAvengers;
+    if (avBox) {
       modalAvengers.hidden = false;
-      modalAvengers.innerHTML = '<span class="ab-label">양자영역 어벤져스 · ' + esc(m.avengers.code) + '</span>' +
-        '<span class="ab-weapon">' + esc(m.avengers.weapon) + '</span>' +
-        '<p class="ab-motif">모티브 — ' + esc(m.avengers.motif) + '</p>' +
-        '<p class="ab-line">“' + esc(m.avengers.line) + '”</p>';
+      modalAvengers.innerHTML = '<span class="ab-label">' + (m.avengers ? '양자영역 어벤져스' : '영어벤져스 (Young Avengers)') + ' · ' + esc(avBox.code) + '</span>' +
+        '<span class="ab-weapon">' + esc(avBox.weapon) + '</span>' +
+        '<p class="ab-motif">모티브 — ' + esc(avBox.motif) + '</p>' +
+        '<p class="ab-line">“' + esc(avBox.line) + '”</p>';
     } else {
       modalAvengers.hidden = true;
       modalAvengers.innerHTML = '';

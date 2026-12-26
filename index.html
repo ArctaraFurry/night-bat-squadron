@@ -10,26 +10,31 @@
   <meta property="og:description" content="〈스틸 베일〉 직속 야간·초고도 특수 편대 〈박쥐 특수편대〉의 공식 아카이브 — 세눈박이 오드아이·총검상·은빛 발가락 반지·큰 박쥐날개를 상징으로, 창설 5인방부터 223cm 고정 라인업·160cm 전선 신입·구미호 9꼬리 소대(99명·891꼬리)까지 총 314명 · 일러스트 355장을 기록했습니다." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a13'/%3E%3Cpath d='M32 20c-3 6-9 6-14 3 1 6 4 9 8 10-2 5-7 8-12 8 8 4 14 2 18-3 4 5 10 7 18 3-5 0-10-3-12-8 4-1 7-4 8-10-5 3-11 3-14-3z' fill='%2367e8f9'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=314" />
+  <link rel="stylesheet" href="styles.css?v=314b" />
 </head>
 <body>
   <a class="skip-link" href="#archive">대원 아카이브로 건너뛰기</a>
 
   <header class="site-head">
     <div class="wrap head-inner">
-      <a class="brand" href="#top" aria-label="박쥐 특수편대 홈">
-        <span class="brand-mark" aria-hidden="true">🦇</span>
-        <span class="brand-text"><strong>NIGHT-BAT</strong><small>SPECIAL SQUADRON</small></span>
-      </a>
-      <nav class="nav-links" aria-label="주요 구역">
-        <a href="#overview">편대 개요</a>
-        <a href="#avengers">어벤져스 9인방</a>
-        <a href="#archive">대원 아카이브</a>
-        <a href="#gallery">기록 갤러리</a>
-      </nav>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="다크/라이트 테마 전환">
-        <span class="tt-icon" aria-hidden="true">☾</span><span class="tt-label">라이트 모드</span>
-      </button>
+      <div class="head-top">
+        <a class="brand" href="#top" aria-label="박쥐 특수편대 홈">
+          <span class="brand-mark" aria-hidden="true">🦇</span>
+          <span class="brand-text"><strong>NIGHT-BAT</strong><small>SPECIAL SQUADRON</small></span>
+        </a>
+        <nav class="nav-links" aria-label="주요 구역">
+          <a href="#overview">편대 개요</a>
+          <a href="#avengers">어벤져스 8인방</a>
+          <a href="#archive">대원 아카이브</a>
+          <a href="#gallery">기록 갤러리</a>
+        </nav>
+      </div>
+      <div class="head-tools">
+        <div class="chips head-chips" id="filterChips" role="group" aria-label="대원 분류 필터"></div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="다크/라이트 테마 전환">
+          <span class="tt-icon" aria-hidden="true">☾</span><span class="tt-label">라이트 모드</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -43,7 +48,7 @@
         <p class="hero-lede">
           2026년 12월 20일 창설된 〈스틸 베일〉 직속 야간·초고도 특수 편대 <strong>〈박쥐 특수편대〉</strong>의 공식 아카이브입니다.
           <strong>세눈박이 오드아이</strong>·<strong>총검상</strong>·<strong>은빛 발가락 반지</strong>·<strong>큰 박쥐날개</strong>를 상징으로, 창설 5인방부터 223cm 고정 라인업·160cm 전선 신입·구미호 9꼬리 소대(99명·891꼬리)까지 총 <strong>314명</strong>을 기록했습니다.
-          〈스틸 베일〉 본대의 엘리엘·카시엘은 <strong>🛡️ 스틸 베일</strong> 탭에서, 키리엘은 <strong>🃏 엑스맨 유니버스</strong> 탭에서 따로 볼 수 있습니다.
+          〈스틸 베일〉 본대의 엘리엘·카시엘은 <strong>🛡️ 스틸 베일</strong> 탭에서, 키리엘은 <strong>🃏 엑스맨 유니버스</strong> 탭에서 따로 볼 수 있습니다. 양자영역 어벤져스 8명과 영어벤져스(Young Avengers) 1명(#314 밸러)은 대원 아카이브의 각 탭에서 볼 수 있습니다.
         </p>
 
         <div class="hero-stats" id="heroStats" aria-label="편대 통계">
@@ -56,8 +61,12 @@
             <span class="lbl"><span class="swatch" aria-hidden="true"></span>수록 일러스트</span>
           </div>
           <div class="stat">
-            <span class="num" data-count="9">9</span>
-            <span class="lbl"><span class="swatch" aria-hidden="true"></span>양자영역 어벤져스 9인방</span>
+            <span class="num" data-count="8">8</span>
+            <span class="lbl"><span class="swatch" aria-hidden="true"></span>양자영역 어벤져스 8인방</span>
+          </div>
+          <div class="stat">
+            <span class="num" data-count="1">1</span>
+            <span class="lbl"><span class="swatch" aria-hidden="true"></span>영어벤져스 (Young Avengers)</span>
           </div>
           <div class="stat">
             <span class="num" data-count="15">15</span>
@@ -66,9 +75,10 @@
         </div>
 
         <nav class="quick-nav" aria-label="빠른 이동">
-          <a href="#avengers">〈양자영역 어벤져스 9인방〉 <span class="qn-arrow" aria-hidden="true">→</span></a>
+          <a href="#avengers">〈양자영역 어벤져스 8인방〉 <span class="qn-arrow" aria-hidden="true">→</span></a>
           <a href="#archive" data-quick-filter="steel">🛡️ 스틸 베일 대원 <span class="qn-arrow" aria-hidden="true">→</span></a>
           <a href="#archive" data-quick-filter="xmen">🃏 엑스맨 유니버스 대원 <span class="qn-arrow" aria-hidden="true">→</span></a>
+          <a href="#archive" data-quick-filter="youngavengers">영어벤져스 대원 <span class="qn-arrow" aria-hidden="true">→</span></a>
           <a href="#archive">대원 아카이브 검색 <span class="qn-arrow" aria-hidden="true">→</span></a>
           <a href="#gallery">편대 기록 갤러리 <span class="qn-arrow" aria-hidden="true">→</span></a>
           <a href="#founders">창설 5인방 <span class="qn-arrow" aria-hidden="true">→</span></a>
@@ -111,17 +121,18 @@
       </div>
     </section>
 
-    <!-- ============ AVENGERS 9 ============ -->
+    <!-- ============ AVENGERS 8 ============ -->
     <section class="section avengers-section" id="avengers" aria-labelledby="avengersTitle">
       <div class="wrap">
         <div class="section-head">
           <p class="sec-eyebrow">Featured Sub-Unit</p>
-          <h2 id="avengersTitle">〈양자영역 어벤져스 9인방〉</h2>
+          <h2 id="avengersTitle">〈양자영역 어벤져스 8인방〉</h2>
           <p class="sec-lede">
-            양자영역의 균열을 막아서는 전선 에이스 9인(160cm 8인 + 190cm 1인). 어벤져스에서 모티브를 얻은 무기와 능력으로 뭉친 기동대입니다 —
+            양자영역의 균열을 막아서는 160cm 전선 에이스 8인. 마블 어벤져스에서 모티브를 얻은 무기와 능력으로 뭉친 기동대입니다 —
             홀로그램 <strong>양자 건틀릿</strong>의 총리더 <strong>엘리아엘</strong>, <strong>방패·리펄서</strong>의 선봉 <strong>로디엘</strong>,
             <strong>번개 망치</strong>의 <strong>토르엘</strong>, <strong>양자 활</strong>의 <strong>네티엘</strong>, <strong>텐 링즈</strong>의 <strong>스피엘</strong>,
-            <strong>마법진</strong>의 <strong>브루엘</strong>, <strong>양자 웹슈터</strong>의 <strong>파이엘</strong>, <strong>키네틱 클로</strong>의 <strong>블루엘</strong>, 그리고 190cm <strong>에너지 충전 포상 석궁</strong>의 <strong>밸러</strong>.
+            <strong>마법진</strong>의 <strong>브루엘</strong>, <strong>양자 웹슈터</strong>의 <strong>파이엘</strong>, <strong>키네틱 클로</strong>의 <strong>블루엘</strong>.
+            190cm <strong>에너지 충전 포상 석궁</strong>의 <strong>밸러</strong>는 새 탭 <strong>〈영어벤져스 (Young Avengers)〉</strong>에서 따로 볼 수 있습니다.
           </p>
         </div>
         <div class="avengers-grid" id="avengersGrid"></div>
@@ -155,7 +166,6 @@
               </select>
             </div>
           </div>
-          <div class="chips" id="filterChips" role="group" aria-label="대원 분류 필터"></div>
         </div>
 
         <div class="result-row">
@@ -197,6 +207,7 @@
       <div class="foot-meta">
         <span>등록 대원 <b id="footMembers">314</b>명</span>
         <span>수록 일러스트 <b id="footImages">355</b>장</span>
+        <span>어벤져스 8명 · 영어벤져스 1명</span>
         <span>GitHub Pages 정적 사이트</span>
         <a href="https://github.com/ArctaraFurry/night-bat-squadron" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
       </div>
@@ -275,7 +286,7 @@
     </div>
   </noscript>
 
-  <script src="data/members.js?v=314"></script>
-  <script src="app.js?v=314"></script>
+  <script src="data/members.js?v=314b"></script>
+  <script src="app.js?v=314b"></script>
 </body>
 </html>

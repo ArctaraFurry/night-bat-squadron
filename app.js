@@ -87,7 +87,8 @@
       m.youngAvengers ? ('영어벤져스 young avengers ' + m.youngAvengers.weapon + ' ' + m.youngAvengers.motif) : '',
       m.founder ? '창설 5인방' : '',
       m.groupLabel || '', m.group === 'steel' ? '스틸 베일 steel veil' : '',
-      m.group === 'xmen' ? '엑스맨 유니버스 xmen 갬빗 gambit' : ''
+      m.group === 'xmen' ? '엑스맨 유니버스 xmen 갬빗 gambit' : '',
+      '#' + numOf[m.id], String(numOf[m.id]), numOf[m.id] + '번'
     ].map(clean).join(' ').toLowerCase();
   });
 
@@ -232,12 +233,14 @@
     }).join('');
     if (chipsBox) chipsBox.scrollLeft = prevScroll;
   }
-  function numOf(v) { var n = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
+  function statNum(v) { var n = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
 
   function getFiltered() {
     var f = FILTERS.filter(function (x) { return x.key === state.filter; })[0] || FILTERS[0];
     var list = members.filter(f.test);
-    var q = state.query.trim().toLowerCase();
+    var q = state.query.trim().toLowerCase().replace(/#\s+(?=\d)/g, '#');
+    // '323' · '#323' · '323번'처럼 대원 번호만 입력한 경우 → 번호 정확 일치 대원을 맨 앞에 배치
+    var numQ = /^#?\d+$/.test(q) ? String(parseInt(q.replace('#', ''), 10)) : (/^\d+번$/.test(q) ? String(parseInt(q.replace('번', ''), 10)) : null);
     if (q) {
       var words = q.split(/\s+/);
       list = list.filter(function (m) {
@@ -249,11 +252,16 @@
     if (state.sort === 'name') {
       list.sort(function (a, b) { return a.ko.localeCompare(b.ko, 'ko'); });
     } else if (state.sort === 'height') {
-      list.sort(function (a, b) { return (numOf(b.stats.height) - numOf(a.stats.height)) || (idOrder[a.id] - idOrder[b.id]); });
+      list.sort(function (a, b) { return (statNum(b.stats.height) - statNum(a.stats.height)) || (idOrder[a.id] - idOrder[b.id]); });
     } else if (state.sort === 'wingspan') {
-      list.sort(function (a, b) { return (numOf(b.stats.wingspan) - numOf(a.stats.wingspan)) || (idOrder[a.id] - idOrder[b.id]); });
+      list.sort(function (a, b) { return (statNum(b.stats.wingspan) - statNum(a.stats.wingspan)) || (idOrder[a.id] - idOrder[b.id]); });
     } else {
       list.sort(function (a, b) { return idOrder[a.id] - idOrder[b.id]; });
+    }
+    if (numQ !== null) {
+      var exactNum = [], otherNum = [];
+      list.forEach(function (m) { (String(numOf[m.id]) === numQ ? exactNum : otherNum).push(m); });
+      list = exactNum.concat(otherNum);
     }
     return list;
   }

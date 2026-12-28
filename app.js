@@ -199,6 +199,7 @@
   function isSteel(m) { return m.group === 'steel' || m.category === 'steel'; }
   function isXmen(m) { return m.group === 'xmen' || m.category === 'xmen' || !!m.xmen; }
   function isYoungAvenger(m) { return !!(m && (m.youngAvengers || m.group === 'young-avengers')); }
+  function isCrimsonEmber(m) { return !!(m && (m.id === 'kael-crimson-ember' || m.id === 'lucian-crimson-ember' || (Array.isArray(m.tags) && m.tags.indexOf('붉은 불씨의 기록') !== -1))); }
   var FILTERS = [
     { key: 'all', label: '전체', test: function () { return true; } },
     { key: 'steel', label: '🛡️ 스틸 베일', test: function (m) { return isSteel(m); } },
@@ -208,7 +209,8 @@
     { key: 'founders', label: '창설 5인방', test: function (m) { return m.founder; } },
     { key: 'tall223', label: '223cm 고정', test: function (m) { return m.stats.height === '223cm'; } },
     { key: 'front160', label: '160cm 전선', test: function (m) { return m.stats.height === '160cm'; } },
-    { key: 'other', label: '그 외 라인업', test: function (m) { return !(isSteel(m) || isXmen(m) || m.avengers || isYoungAvenger(m) || m.founder || m.stats.height === '223cm' || m.stats.height === '160cm'); } }
+    { key: 'other', label: '그 외 라인업', test: function (m) { return !(isSteel(m) || isXmen(m) || m.avengers || isYoungAvenger(m) || m.founder || m.stats.height === '223cm' || m.stats.height === '160cm'); } },
+    { key: 'crimsonember', label: '🔥 붉은 불씨의 기록', test: function (m) { return isCrimsonEmber(m); } }
   ];
 
   var state = { query: '', filter: 'all', sort: 'newest', limit: 24 };
@@ -691,73 +693,6 @@
   groupModal.addEventListener('click', function (e) { if (e.target === groupModal) groupModal.close(); });
   groupModal.addEventListener('close', function () {
     if (!modal.open) document.body.classList.remove('modal-open');
-  });
-
-  /* ------------------------------------- archive special: 붉은 불씨의 기록 (카엘 & 루시안) */
-  var emberViewer = document.getElementById('emberViewer');
-  var emberFrame = document.getElementById('emberFrame');
-  var emberViewerTitle = document.getElementById('emberViewerTitle');
-  var emberViewerOpen = document.getElementById('emberViewerOpen');
-  var emberViewerClose = document.getElementById('emberViewerClose');
-  var EMBER_PROFILES = {
-    kael: { name: '카엘 (Kael)', src: 'archive/crimson-ember/kael_profile.html' },
-    lucian: { name: '루시안 (Lucian)', src: 'archive/crimson-ember/lucian_profile.html' }
-  };
-  var emberCurrent = null;
-
-  function fitEmberFrame() {
-    if (!emberFrame) return;
-    try {
-      var doc = emberFrame.contentDocument;
-      if (!doc || !doc.documentElement) return;
-      var h = Math.max(doc.documentElement.scrollHeight || 0, doc.body ? (doc.body.scrollHeight || 0) : 0);
-      if (h > 0) emberFrame.style.height = h + 'px';
-    } catch (err) { /* 접근 불가 시 기본 높이 유지 */ }
-  }
-  function syncEmberButtons() {
-    var btns = document.querySelectorAll('[data-ember-view]');
-    Array.prototype.forEach.call(btns, function (btn) {
-      var on = !!emberViewer && !emberViewer.hidden && btn.getAttribute('data-ember-view') === emberCurrent;
-      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
-      btn.classList.toggle('is-active', on);
-    });
-  }
-  function closeEmberViewer() {
-    if (!emberViewer) return;
-    emberViewer.hidden = true;
-    emberCurrent = null;
-    syncEmberButtons();
-  }
-  var emberBtns = document.querySelectorAll('[data-ember-view]');
-  Array.prototype.forEach.call(emberBtns, function (btn) {
-    btn.addEventListener('click', function () {
-      var key = btn.getAttribute('data-ember-view');
-      var p = EMBER_PROFILES[key];
-      if (!p || !emberViewer || !emberFrame) return;
-      if (!emberViewer.hidden && emberCurrent === key) { closeEmberViewer(); return; }
-      emberViewer.hidden = false;
-      emberCurrent = key;
-      if (emberViewerTitle) emberViewerTitle.textContent = p.name + ' 프로필 미리 보기';
-      if (emberViewerOpen) emberViewerOpen.setAttribute('href', p.src);
-      emberFrame.title = p.name + ' 캐릭터 프로필 미리 보기';
-      if (emberFrame.getAttribute('data-ember-src') !== p.src) {
-        emberFrame.style.height = '';
-        emberFrame.setAttribute('data-ember-src', p.src);
-        emberFrame.src = p.src;
-      } else {
-        fitEmberFrame();
-      }
-      syncEmberButtons();
-      try { emberViewer.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' }); } catch (err) {}
-    });
-  });
-  emberFrame && emberFrame.addEventListener('load', fitEmberFrame);
-  emberViewerClose && emberViewerClose.addEventListener('click', closeEmberViewer);
-  var emberResizeTimer = null;
-  window.addEventListener('resize', function () {
-    if (!emberViewer || emberViewer.hidden) return;
-    clearTimeout(emberResizeTimer);
-    emberResizeTimer = setTimeout(fitEmberFrame, 120);
   });
 
   /* -------------------------------------------------------------------- init */

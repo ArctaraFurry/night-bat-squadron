@@ -651,68 +651,7 @@ dialog.group-dialog { width: min(980px, calc(100vw - 28px)); }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* ============================ ARCHIVE SPECIAL · 붉은 불씨의 기록 (카엘 & 루시안) ============================ */
-.ember-post {
-  position: relative; overflow: hidden;
-  margin: 0 0 24px; padding: 22px;
-  border: 1px solid rgba(230, 168, 60, 0.36);
-  border-radius: var(--radius);
-  background:
-    radial-gradient(620px 240px at 100% 0%, rgba(201, 59, 43, 0.22), transparent 70%),
-    radial-gradient(520px 220px at 0% 100%, rgba(230, 168, 60, 0.10), transparent 70%),
-    linear-gradient(180deg, rgba(28, 20, 20, 0.94), rgba(14, 12, 18, 0.94));
-  box-shadow: var(--shadow-sm);
-}
-html[data-theme="light"] .ember-post {
-  background:
-    radial-gradient(620px 240px at 100% 0%, rgba(201, 59, 43, 0.12), transparent 70%),
-    radial-gradient(520px 220px at 0% 100%, rgba(230, 168, 60, 0.12), transparent 70%),
-    linear-gradient(180deg, #fffaf5, #fff1ea);
-  border-color: rgba(180, 83, 9, 0.32);
-}
-.ember-post-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
-.ember-tag {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
-  color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.45);
-  background: rgba(251, 191, 36, 0.12); padding: 5px 11px; border-radius: 999px;
-}
-html[data-theme="light"] .ember-tag { color: #92400e; background: rgba(251, 191, 36, 0.16); }
-.ember-date { font-size: 0.76rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
-.ember-post h3 { margin: 0 0 10px; font-size: clamp(1.22rem, 2.6vw, 1.6rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; }
-.ember-post h3 .ember-cat { color: #e6a83c; }
-html[data-theme="light"] .ember-post h3 .ember-cat { color: #b45309; }
-.ember-lede { margin: 0 0 10px; color: var(--text); font-size: 0.95rem; line-height: 1.85; max-width: 940px; opacity: 0.92; }
-.ember-lede strong { color: #fcd34d; font-weight: 800; }
-html[data-theme="light"] .ember-lede strong { color: #92400e; }
-.ember-lede-sub { color: var(--muted); font-size: 0.9rem; opacity: 1; }
-
-.ember-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
-@media (max-width: 760px) { .ember-cards { grid-template-columns: 1fr; } }
-.ember-card {
-  display: flex; flex-direction: column; gap: 8px; min-width: 0;
-  border: 1px solid var(--border); border-radius: var(--radius-sm);
-  padding: 16px 16px 15px;
-  background: linear-gradient(180deg, rgba(201, 59, 43, 0.10), rgba(230, 168, 60, 0.04));
-  transition: border-color .16s ease, transform .16s ease;
-}
-.ember-card-kael { border-color: rgba(230, 168, 60, 0.32); }
-.ember-card-lucian { border-color: rgba(158, 42, 43, 0.5); background: linear-gradient(180deg, rgba(158, 42, 43, 0.14), rgba(217, 138, 43, 0.04)); }
-html[data-theme="light"] .ember-card, html[data-theme="light"] .ember-card-lucian { background: rgba(255, 255, 255, 0.74); }
-.ember-card:hover { transform: translateY(-2px); }
-.ember-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.ember-card-head h4 { margin: 0; font-size: 1.18rem; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 7px; }
-.ember-card-head h4 span { font-size: 0.74rem; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
-.ember-state { font-size: 0.68rem; font-weight: 900; padding: 4px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
-.ember-state-kael { color: #fcd34d; border-color: rgba(230, 168, 60, 0.6); background: rgba(230, 168, 60, 0.14); }
-.ember-state-lucian { color: #fda4af; border-color: rgba(158, 42, 43, 0.7); background: rgba(158, 42, 43, 0.22); }
-html[data-theme="light"] .ember-state-kael { color: #92400e; }
-html[data-theme="light"] .ember-state-lucian { color: #9f1239; }
-.ember-card-meta { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
-.ember-quote { margin: 0; padding-left: 10px; border-left: 2px solid var(--amber); font-size: 0.86rem; font-style: italic; color: var(--text); opacity: 0.88; line-height: 1.65; }
-.ember-card-lucian .ember-quote { border-left-color: #9e2a2b; }
-.ember-quote-end { opacity: 0.95; font-weight: 700; font-style: normal; }
-.ember-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+/* ============================ MEMBER MODAL · 상세 HTML 프로필 링크 버튼 (#521 카엘 · #522 루시안) ============================ */
 .ember-btn {
   cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
   font-size: 0.82rem; font-weight: 800; padding: 9px 14px; border-radius: 999px;
@@ -723,23 +662,6 @@ html[data-theme="light"] .ember-state-lucian { color: #9f1239; }
 .ember-btn-primary { color: #1a0f05; border-color: transparent; background: linear-gradient(120deg, #fcd34d, #f87171); }
 .ember-btn-primary:hover, .ember-btn-primary:focus-visible { border-color: transparent; filter: brightness(1.06); }
 html[data-theme="light"] .ember-btn-primary { color: #fff; background: linear-gradient(120deg, #b45309, #be123c); }
-.ember-toggle.is-active { border-color: #e6a83c; background: rgba(230, 168, 60, 0.16); }
-
-.ember-viewer { margin-top: 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: #0b0a0d; overflow: hidden; }
-.ember-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid rgba(230, 168, 60, 0.22); background: rgba(20, 15, 18, 0.92); }
-.ember-viewer-title { font-size: 0.84rem; font-weight: 800; color: #fcd34d; }
-.ember-viewer-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.ember-viewer-open { font-size: 0.78rem; font-weight: 800; color: #fcd34d; text-decoration: none; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(230, 168, 60, 0.4); }
-.ember-viewer-open:hover { border-color: #fcd34d; }
-.ember-viewer-close { cursor: pointer; font-size: 0.78rem; font-weight: 800; color: #f0e6e4; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(230, 168, 60, 0.35); background: rgba(230, 168, 60, 0.12); }
-.ember-viewer-close:hover { border-color: #fcd34d; }
-.ember-frame { display: block; width: 100%; height: 1180px; border: 0; background: #121010; }
-
-@media (max-width: 560px) {
-  .ember-post { padding: 16px; }
-  .ember-card { padding: 14px; }
-  .ember-lede { font-size: 0.9rem; }
-}
 
 /* ============================ MEMBER MODAL · 상세 HTML 프로필 링크 (#521 카엘 · #522 루시안) ============================ */
 .modal-profile-link { margin: 0; }

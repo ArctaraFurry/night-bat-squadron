@@ -200,7 +200,6 @@
   function isSteel(m) { return m.group === 'steel' || m.category === 'steel'; }
   function isXmen(m) { return m.group === 'xmen' || m.category === 'xmen' || !!m.xmen; }
   function isYoungAvenger(m) { return !!(m && (m.youngAvengers || m.group === 'young-avengers')); }
-  function isCrimsonEmber(m) { return !!(m && (m.id === 'kael-crimson-ember' || m.id === 'lucian-crimson-ember' || (Array.isArray(m.tags) && m.tags.indexOf('붉은 불씨의 기록') !== -1))); }
   var FILTERS = [
     { key: 'all', label: '전체', test: function () { return true; } },
     { key: 'steel', label: '🛡️ 스틸 베일', test: function (m) { return isSteel(m); } },
@@ -210,8 +209,7 @@
     { key: 'founders', label: '창설 5인방', test: function (m) { return m.founder; } },
     { key: 'tall223', label: '223cm 고정', test: function (m) { return m.stats.height === '223cm'; } },
     { key: 'front160', label: '160cm 전선', test: function (m) { return m.stats.height === '160cm'; } },
-    { key: 'other', label: '그 외 라인업', test: function (m) { return !(isSteel(m) || isXmen(m) || m.avengers || isYoungAvenger(m) || m.founder || m.stats.height === '223cm' || m.stats.height === '160cm'); } },
-    { key: 'crimsonember', label: '🔥 붉은 불씨의 기록', test: function (m) { return isCrimsonEmber(m); } }
+    { key: 'other', label: '그 외 라인업', test: function (m) { return !(isSteel(m) || isXmen(m) || m.avengers || isYoungAvenger(m) || m.founder || m.stats.height === '223cm' || m.stats.height === '160cm'); } }
   ];
 
   var state = { query: '', filter: 'all', sort: 'newest', limit: 24 };

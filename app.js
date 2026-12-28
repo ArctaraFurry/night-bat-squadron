@@ -80,6 +80,7 @@
     haystack[m.id] = [
       m.ko, m.en, m.role, m.age, m.eyes, m.features,
       m.story && m.story.title, m.story && m.story.summary,
+      (m.extraStories || []).map(function (s) { return [s.title, s.subtitle, s.summary, (s.parts || []).map(function (p) { return (p.label || '') + ' ' + (p.title || '') + ' ' + (p.text || ''); }).join(' ')].join(' '); }).join(' '),
       (m.tags || []).join(' '),
       m.stats.height, m.stats.weight, m.stats.bf, m.stats.bmi, m.stats.wingspan,
       m.date,
@@ -462,6 +463,8 @@
   var modalStoryBlock = document.getElementById('modalStoryBlock');
   var modalStoryTitle = document.getElementById('modalStoryTitle');
   var modalStory = document.getElementById('modalStory');
+  var modalExtraStoriesBlock = document.getElementById('modalExtraStoriesBlock');
+  var modalExtraStoriesBox = document.getElementById('modalExtraStories');
   var modalPrev = document.getElementById('modalPrev');
   var modalNext = document.getElementById('modalNext');
   var modalList = [];
@@ -556,6 +559,26 @@
       modalStory.hidden = !stS;
     } else {
       modalStoryBlock.hidden = true;
+    }
+
+    var extraStories = Array.isArray(m.extraStories) ? m.extraStories : [];
+    if (modalExtraStoriesBlock && modalExtraStoriesBox) {
+      if (extraStories.length) {
+        modalExtraStoriesBlock.hidden = false;
+        modalExtraStoriesBox.innerHTML = extraStories.map(function (s) {
+          return '<p class="story-title">' + esc(s.title || '') + '</p>' +
+            (s.subtitle ? '<p class="story-sub">' + esc(s.subtitle) + '</p>' : '') +
+            (s.summary ? '<p class="story-body">' + esc(s.summary) + '</p>' : '') +
+            '<div class="story-parts">' + (s.parts || []).map(function (p, i) {
+              return '<details class="story-part"' + (i === 0 ? ' open' : '') + '><summary><span class="part-label">' + esc(p.label || '') + '</span>' +
+                '<span class="part-title">' + esc(p.title || '') + '</span><span class="arrow" aria-hidden="true">▶</span></summary>' +
+                '<div class="part-text">' + esc(p.text || '') + '</div></details>';
+            }).join('') + '</div>';
+        }).join('');
+      } else {
+        modalExtraStoriesBlock.hidden = true;
+        modalExtraStoriesBox.innerHTML = '';
+      }
     }
 
     modalThumbs.innerHTML = slides.length > 1 ? slides.map(function (s, i) {

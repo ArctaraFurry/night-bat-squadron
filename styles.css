@@ -598,6 +598,22 @@ dialog.modal::backdrop { background: rgba(2, 4, 10, 0.74); backdrop-filter: blur
 .info-block .story-title { font-weight: 900; font-size: 0.98rem; margin-bottom: 5px; }
 .info-block .story-body { color: var(--muted); }
 .info-block[hidden] { display: none; }
+
+/* extra novel — 4대 원소 고룡 합동 5부작 */
+.info-block .story-sub { margin: 0 0 4px; font-size: 0.8rem; font-weight: 800; color: var(--accent); line-height: 1.55; }
+.info-block .story-body + .story-parts { margin-top: 10px; }
+.story-parts { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--card-2); }
+.story-part { border-bottom: 1px solid var(--border); }
+.story-part:last-child { border-bottom: none; }
+.story-part summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; font-weight: 800; font-size: 0.9rem; user-select: none; }
+.story-part summary::-webkit-details-marker { display: none; }
+.story-part summary:hover { background: var(--chip); }
+.story-part summary .arrow { flex: none; margin-left: auto; padding-top: 2px; color: var(--faint); transition: transform .15s ease; font-size: 0.74rem; }
+.story-part[open] summary .arrow { transform: rotate(90deg); }
+.story-part .part-label { flex: none; font-size: 0.68rem; font-weight: 900; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; background: rgba(34, 211, 238, 0.16); color: var(--accent); }
+html[data-theme="light"] .story-part .part-label { background: rgba(8, 145, 178, 0.12); color: #0e7490; }
+.story-part .part-title { flex: 1 1 auto; min-width: 0; font-weight: 800; overflow-wrap: anywhere; }
+.story-part .part-text { padding: 0 15px 15px; color: var(--text); font-size: 0.88rem; line-height: 1.85; white-space: pre-line; opacity: .92; }
 .modal-nav { display: flex; flex: 1 1 auto; justify-content: space-between; gap: 10px; }
 .modal-nav button {
   cursor: pointer; font-size: 0.82rem; font-weight: 800; padding: 8px 14px; min-height: 38px; border-radius: 999px;

@@ -440,6 +440,13 @@
     if (t) openMember(t.getAttribute('data-open'));
   });
 
+  /* 기밀 작전 부대 브리핑 — 11인 호출부호 버튼 → 해당 대원 모달 열기 */
+  var dossierRoster = document.getElementById('dossierRoster');
+  dossierRoster && dossierRoster.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open-member]');
+    if (t) openMember(t.getAttribute('data-open-member'));
+  });
+
   /* ------------------------------------------------------------ member modal */
   var modal = document.getElementById('memberModal');
   var modalClose = document.getElementById('modalClose');

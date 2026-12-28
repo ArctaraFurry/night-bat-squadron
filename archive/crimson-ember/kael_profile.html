@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>카엘 (Kael) - 캐릭터 프로필</title>
+  <style>
+    :root {
+      --bg-color: #121010;
+      --card-bg: #1c1818;
+      --accent-red: #c93b2b;
+      --accent-gold: #e6a83c;
+      --text-main: #f0e6e4;
+      --text-muted: #a69593;
+      --border-color: #362c2b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 780px;
+      width: 100%;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    header {
+      border-bottom: 2px solid var(--accent-red);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--accent-gold);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .basic-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      border: 1px solid var(--border-color);
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    section {
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background-color: var(--accent-red);
+      border-radius: 2px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 5px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    li::before {
+      content: '•';
+      color: var(--accent-red);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .quote-box {
+      background: rgba(201, 59, 43, 0.08);
+      border-left: 4px solid var(--accent-red);
+      padding: 15px 20px;
+      margin-top: 12px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #f5d8d5;
+    }
+
+    .quote-box p {
+      margin-bottom: 8px;
+    }
+
+    .quote-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background-color: rgba(230, 168, 60, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+
+  <style>
+    /* ── 아카이브 복귀·형제 프로필 내비게이션 (원본 스타일 위 최소 추가) ── */
+    .ember-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px dashed var(--border-color);
+    }
+    .ember-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 700; line-height: 1.3; text-decoration: none;
+      padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--border-color); color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+    .ember-nav a:hover, .ember-nav a:focus-visible {
+      color: var(--text-main); border-color: var(--accent-gold); transform: translateY(-1px); outline: none;
+    }
+    .ember-nav a.ember-home { color: #e6a83c; border-color: rgba(230, 168, 60, 0.35); }
+    @media (max-width: 560px) {
+      body { padding: 20px 12px; }
+      .container { padding: 24px 18px; border-radius: 12px; }
+      h1 { font-size: 1.75rem; }
+      .basic-info { padding: 14px; gap: 12px; }
+      .ember-nav { margin-bottom: 18px; padding-bottom: 14px; gap: 8px; }
+      .ember-nav a { font-size: 0.76rem; padding: 6px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="ember-nav" aria-label="프로필 내비게이션">
+      <a class="ember-home" href="../../index.html#archive">← 박쥐 특수편대 아카이브로</a>
+      <a href="lucian_profile.html">루시안 (Lucian) 프로필 →</a>
+    </nav>
+
+    <header>
+      <h1>카엘 (Kael) <span class="status-badge">부활 / 자유</span></h1>
+      <div class="subtitle">순수한 붉은 불꽃 계열의 드래곤 · 성룡 초입의 천재</div>
+    </header>
+
+    <div class="basic-info">
+      <div class="info-item">
+        <strong>이름</strong>
+        <span>카엘 (Kael)</span>
+      </div>
+      <div class="info-item">
+        <strong>종족 / 속성</strong>
+        <span>드래곤 (붉은 불꽃)</span>
+      </div>
+      <div class="info-item">
+        <strong>나이 (외형)</strong>
+        <span>24세 (20대 초반 청년)</span>
+      </div>
+      <div class="info-item">
+        <strong>성별</strong>
+        <span>남</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>외형</h2>
+      <ul>
+        <li><strong>체격:</strong> 185cm의 훤칠하고 탄탄한 체격. 건강하고 뜨거운 생명력이 넘치는 인상이다.</li>
+        <li><strong>인상:</strong> 붉은빛이 감도는 짙은 갈색 머리와 태양이 녹아든 듯한 강렬한 금안(金眼). 웃을 때 송곳니가 살짝 보이는 다정한 미소가 특징이다.</li>
+        <li><strong>현재 상태:</strong> 부활 과정에서 루시안의 드래곤 하트를 흡수하여, 생전보다 훨씬 완벽하고 건강한 육체를 갖게 되었다. 과거의 만년빙 상처는 흔적도 없이 사라졌다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>성격 및 변화</h2>
+      <ul>
+        <li><strong>과거 (온화한 방패):</strong> 일족에서 가장 먼저 로드의 자리에 오를 재목으로 꼽혔으나, 권력보다 병약한 동생 루시안을 지키는 일을 최우선으로 두었다.</li>
+        <li><strong>전환점 (부활과 기억 상실):</strong> 부활 직후 '외동'이라는 기억만 남은 채 동생을 밀어냈으나, 루시안이 숨을 거둔 직후 붉은 호박 목걸이를 통해 모든 기억을 되찾았다.</li>
+        <li><strong>현재 (족쇄에서의 해방):</strong> 또다시 소생의 저주에 갇히려던 자신을 멈추고, '형'이라는 무거운 족쇄를 내려놓았다. 동생에게 안식의 불꽃(화장)을 선물한 뒤, 이제는 살아남은 한 마리의 드래곤으로서 자유롭게 살아가려 한다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>서사 및 주요 유품</h2>
+      <ul>
+        <li><strong>검은 서리의 밤:</strong> 동생 루시안을 노린 드래곤 헌터의 '만년빙의 창'을 몸으로 막아내며 사망했다.</li>
+        <li><strong>반(半)영혼의 시간:</strong> 동생이 쏟아부은 마력과 금이 간 호박 목걸이 사이에 영혼이 묶여, 동생이 스스로를 갉아먹는 모습을 곁에서 고통스럽게 지켜보아야 했다.</li>
+        <li><strong>관련 유품:</strong> 검은 망토, 금이 간 붉은 호박 목걸이(불씨의 심장), 반쯤 탄 나무 피리. (현재 방 안에 남겨두고 떠남)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>대표 대사</h2>
+      <div class="quote-box">
+        <p>"루시안, 추우면 언제든 내 품으로 와. 형 불꽃은 절대 안 꺼지니까."</p>
+        <p>"사람을 잘못 본 것 같군, 꼬마. 난 외동이야. 나한테 너 같은 동생은 없어."</p>
+        <p>"너를 지키겠다고 해놓고 결국 네 심장을 깎아 먹게 만든 못난 형은, 오늘 여기서 끝내겠다."</p>
+        <p>"자, 이제…… 어디로 가 볼까."</p>
+      </div>
+    </section>
+
+    <footer>
+      Character Profile · Kael
+    </footer>
+  </div>
+</body>
+</html>

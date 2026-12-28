@@ -565,6 +565,8 @@
     if (modalExtraStoriesBlock && modalExtraStoriesBox) {
       if (extraStories.length) {
         modalExtraStoriesBlock.hidden = false;
+        var exHead = modalExtraStoriesBlock.querySelector('h3');
+        if (exHead) exHead.textContent = extraStories[0].heading || '수록 소설 · 합동 5부작';
         modalExtraStoriesBox.innerHTML = extraStories.map(function (s) {
           return '<p class="story-title">' + esc(s.title || '') + '</p>' +
             (s.subtitle ? '<p class="story-sub">' + esc(s.subtitle) + '</p>' : '') +

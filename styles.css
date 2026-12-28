@@ -740,3 +740,8 @@ html[data-theme="light"] .ember-btn-primary { color: #fff; background: linear-gr
   .ember-card { padding: 14px; }
   .ember-lede { font-size: 0.9rem; }
 }
+
+/* ============================ MEMBER MODAL · 상세 HTML 프로필 링크 (#521 카엘 · #522 루시안) ============================ */
+.modal-profile-link { margin: 0; }
+.modal-profile-link[hidden] { display: none; }
+.modal-profile-link .ember-btn { font-size: 0.84rem; }

@@ -449,6 +449,7 @@
   var modalTitle = document.getElementById('modalTitle');
   var modalEn = document.getElementById('modalEn');
   var modalRole = document.getElementById('modalRole');
+  var modalProfileLink = document.getElementById('modalProfileLink');
   var modalTags = document.getElementById('modalTags');
   var modalAvengers = document.getElementById('modalAvengers');
   var modalStats = document.getElementById('modalStats');
@@ -490,6 +491,15 @@
       var roleLine = clean(m.tagline || m.role);
       modalRole.textContent = roleLine;
       modalRole.hidden = !roleLine;
+    }
+    if (modalProfileLink) {
+      if (m.profileUrl) {
+        modalProfileLink.hidden = false;
+        modalProfileLink.innerHTML = '<a class="ember-btn ember-btn-primary" href="' + esc(m.profileUrl) + '">' + esc(m.profileLabel || '상세 HTML 프로필 열기') + ' <span aria-hidden="true">→</span></a>';
+      } else {
+        modalProfileLink.hidden = true;
+        modalProfileLink.innerHTML = '';
+      }
     }
     var tags = (m.tags || []).slice();
     modalTags.innerHTML = tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');

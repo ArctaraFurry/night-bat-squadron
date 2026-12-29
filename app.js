@@ -459,6 +459,16 @@
     if (t) openMember(t.getAttribute('data-open-member'));
   });
 
+  /* 백은성좌회·구미야화단 브리핑 — 소속 호출 버튼 → 해당 대원 모달 열기 (#601~#611) */
+  ['astralRoster', 'emberRoster'].forEach(function (rid) {
+    var box = document.getElementById(rid);
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-open-member]');
+      if (t) openMember(t.getAttribute('data-open-member'));
+    });
+  });
+
   /* ------------------------------------------------------------ member modal */
   var modal = document.getElementById('memberModal');
   var modalClose = document.getElementById('modalClose');

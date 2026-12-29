@@ -774,3 +774,53 @@ html[data-theme="light"] .syndicate-quote { background: rgba(225, 29, 72, 0.06);
 .syndicate-division .dossier-member[data-open-member="shinji-tachibana"] .dm-code,
 .syndicate-division .dossier-member[data-open-member="sayaka-kurogane"] .dm-code,
 .syndicate-division .dossier-member[data-open-member="raizen-kurogane"] .dm-code { background: linear-gradient(120deg, #9f1239, #f43f5e); }
+
+/* ============================ ASTRAL CONCORD (백은성좌회 · BS버전 #601~#610) ============================ */
+.astral-section::before {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(226, 232, 240, 0.07) 55%, transparent 100%);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+html[data-theme="light"] .astral-section::before { background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(226, 232, 240, 0.35) 55%, transparent 100%); }
+.astral-section .dossier-tag { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.38); background: rgba(56, 189, 248, 0.10); }
+html[data-theme="light"] .astral-section .dossier-tag { color: #0369a1; }
+.astral-section .dossier-member:hover, .astral-section .dossier-member:focus-visible { border-color: #38bdf8; }
+.astral-section .dossier-member .dm-code { color: #0b1224; background: linear-gradient(120deg, #e2e8f0, #38bdf8); }
+html[data-theme="light"] .astral-section .dossier-member .dm-code { color: #fff; background: linear-gradient(120deg, #0369a1, #38bdf8); }
+.astral-section .dossier-member .dm-num { color: #eab308; }
+.astral-section .dossier-member .dm-go { color: #eab308; }
+html[data-theme="light"] .astral-section .dossier-member .dm-go { color: #a16207; }
+.astral-section .dossier-list li::marker { color: #eab308; }
+.astral-section .dossier-card.astral-protocol { border-color: rgba(56, 189, 248, 0.32); }
+html[data-theme="light"] .astral-section .dossier-card.astral-protocol { border-color: rgba(3, 105, 161, 0.28); }
+.astral-quote {
+  margin: 10px 0 14px; padding: 13px 16px; border-left: 3px solid #38bdf8; border-radius: 0 14px 14px 0;
+  background: rgba(56, 189, 248, 0.08); font-weight: 700; line-height: 1.65; color: var(--text);
+}
+html[data-theme="light"] .astral-quote { background: rgba(56, 189, 248, 0.07); }
+.astral-roster-panel .dossier-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.astral-roster-panel .dossier-member .dm-code { min-width: 64px; text-align: center; }
+@media (max-width: 860px) { .astral-roster-panel .dossier-roster { grid-template-columns: 1fr; } }
+
+/* ============================ EMBER CORPS (구미야화단 · #611 미르화) ============================ */
+.ember-section::before {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.11), rgba(34, 211, 238, 0.08) 55%, transparent 100%);
+  border-color: rgba(249, 115, 22, 0.30);
+}
+html[data-theme="light"] .ember-section::before { background: linear-gradient(135deg, rgba(249, 115, 22, 0.09), rgba(34, 211, 238, 0.10) 55%, transparent 100%); }
+.ember-section .dossier-tag { color: #fdba74; border-color: rgba(249, 115, 22, 0.40); background: rgba(249, 115, 22, 0.10); }
+html[data-theme="light"] .ember-section .dossier-tag { color: #c2410c; }
+.ember-section .dossier-member:hover, .ember-section .dossier-member:focus-visible { border-color: #f97316; }
+.ember-section .dossier-member .dm-code { color: #fff7ed; background: linear-gradient(120deg, #b91c1c, #f97316); }
+html[data-theme="light"] .ember-section .dossier-member .dm-code { color: #fff; background: linear-gradient(120deg, #b91c1c, #f97316); }
+.ember-section .dossier-member .dm-num { color: #22d3ee; }
+.ember-section .dossier-member .dm-go { color: #f97316; }
+html[data-theme="light"] .ember-section .dossier-member .dm-go { color: #c2410c; }
+.ember-section .dossier-list li::marker { color: #f97316; }
+.ember-section .dossier-card.ember-card { border-color: rgba(249, 115, 22, 0.32); }
+html[data-theme="light"] .ember-section .dossier-card.ember-card { border-color: rgba(194, 65, 12, 0.28); }
+.ember-quote {
+  margin: 10px 0 14px; padding: 13px 16px; border-left: 3px solid #f97316; border-radius: 0 14px 14px 0;
+  background: rgba(249, 115, 22, 0.08); font-weight: 700; line-height: 1.65; color: var(--text);
+}
+html[data-theme="light"] .ember-quote { background: rgba(249, 115, 22, 0.07); }
+.ember-roster { grid-template-columns: 1fr; }

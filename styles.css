@@ -737,3 +737,40 @@ html[data-theme="light"] .dossier-member .dm-code { color: #fff; background: lin
   .dossier-card { padding: 16px; }
   .dossier-tag { margin-left: 0; }
 }
+
+/* ============================ KUROGANE SYNDICATE (흑철야행회 · #572~#575) ============================ */
+.syndicate-section::before {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.10), rgba(120, 20, 40, 0.08) 55%, transparent 100%);
+  border-color: rgba(225, 29, 72, 0.28);
+}
+html[data-theme="light"] .syndicate-section::before { background: linear-gradient(135deg, rgba(225, 29, 72, 0.08), rgba(159, 18, 57, 0.06) 55%, transparent 100%); }
+.syndicate-section .dossier-tag { color: #fb7185; border-color: rgba(225, 29, 72, 0.35); background: rgba(225, 29, 72, 0.10); }
+html[data-theme="light"] .syndicate-section .dossier-tag { color: #be123c; }
+.syndicate-section .dossier-member:hover, .syndicate-section .dossier-member:focus-visible { border-color: #e11d48; }
+.syndicate-section .dossier-member .dm-code { color: #fff1f2; background: linear-gradient(120deg, #be123c, #e11d48); }
+html[data-theme="light"] .syndicate-section .dossier-member .dm-code { color: #fff; background: linear-gradient(120deg, #9f1239, #e11d48); }
+.syndicate-section .dossier-member .dm-go { color: #fb7185; }
+html[data-theme="light"] .syndicate-section .dossier-member .dm-go { color: #be123c; }
+.syndicate-section .dossier-list li::marker { color: #fb7185; }
+.syndicate-section .dossier-card.syndicate-protocol { border-color: rgba(225, 29, 72, 0.32); }
+html[data-theme="light"] .syndicate-section .dossier-card.syndicate-protocol { border-color: rgba(190, 18, 60, 0.28); }
+.syndicate-quote {
+  margin: 10px 0 14px; padding: 13px 16px; border-left: 3px solid #e11d48; border-radius: 0 14px 14px 0;
+  background: rgba(225, 29, 72, 0.08); font-weight: 700; line-height: 1.65; color: var(--text);
+}
+html[data-theme="light"] .syndicate-quote { background: rgba(225, 29, 72, 0.06); }
+
+/* ============================ KUROGANE SYNDICATE — 산하 4개 직할 조직 (#576~#590) ============================ */
+.syndicate-divisions { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 960px) { .syndicate-divisions { grid-template-columns: 1fr; } }
+.syndicate-division { position: relative; }
+.syndicate-division h3 { flex-wrap: wrap; }
+.division-lede { margin: 4px 0 10px; font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
+.division-lede strong { color: var(--text); }
+.division-members { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.division-members .dossier-member .dm-code { min-width: 58px; text-align: center; }
+.syndicate-division .dossier-member:hover, .syndicate-division .dossier-member:focus-visible { border-color: #e11d48; }
+.syndicate-division .dossier-member[data-open-member="kyo-kazama"] .dm-code,
+.syndicate-division .dossier-member[data-open-member="shinji-tachibana"] .dm-code,
+.syndicate-division .dossier-member[data-open-member="sayaka-kurogane"] .dm-code,
+.syndicate-division .dossier-member[data-open-member="raizen-kurogane"] .dm-code { background: linear-gradient(120deg, #9f1239, #f43f5e); }

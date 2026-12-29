@@ -447,6 +447,18 @@
     if (t) openMember(t.getAttribute('data-open-member'));
   });
 
+  /* 흑철야행회 브리핑 — 핵심 간부 4인·산하 4개 직할 조직 버튼 → 해당 대원 모달 열기 (#571~#590) */
+  var kuroganeRoster = document.getElementById('kuroganeRoster');
+  kuroganeRoster && kuroganeRoster.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open-member]');
+    if (t) openMember(t.getAttribute('data-open-member'));
+  });
+  var kuroganeDivisions = document.getElementById('kuroganeDivisions');
+  kuroganeDivisions && kuroganeDivisions.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open-member]');
+    if (t) openMember(t.getAttribute('data-open-member'));
+  });
+
   /* ------------------------------------------------------------ member modal */
   var modal = document.getElementById('memberModal');
   var modalClose = document.getElementById('modalClose');

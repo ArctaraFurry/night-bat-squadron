@@ -26,6 +26,91 @@
   function clean(s) {
     return String(s == null ? '' : s).replace(/\*\*/g, '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
   }
+
+  /* --------------------------------------------------- readable text formatter
+     ?v=677b — 데이터 원문(data/members.js)은 그대로 두고 렌더링 시에만 문단을 나눈다.
+     · ZWSP(\u200b) 제거, 기존 \n / \n\n 개행 존중
+     · 문장 끝(. ! ? …) + 닫는 따옴표 뒤의 공백에서만 문장 분리 (7.2 같은 소수점은 보존)
+     · 여는 따옴표(“ " 「 『)로 시작하는 대사는 문단을 새로 시작
+     · [기본 정보]·[외형]·[상편]·대표 대사: 같은 섹션 라벨 앞에서 문단 분리
+     · list 모드(features)에서는 ' · ' 항목 구분마다 줄바꿈 (가운뎃점은 그대로 표시)
+     원문의 비공백 문자는 바꾸거나 지우지 않고, 문단 경계에서만 분리한다. */
+  var SEC_LABELS = '기본 정보|외형|외관|복장·장비|무대|배경|성격·특징|성격·취향|성격|능력|능력치|스킬|수록 소설|수록 이미지|대표 대사|관계|약점|비밀 설정|5부작 소설|RPG 스탯|상편|중편|하편|외전 1|외전 2|상권|중권|하권';
+  var SEC_BRACKET = '\\[(?:' + SEC_LABELS + ')\\]|\\[(?:상|중|하)\\]편';
+  var SEC_LOOK = SEC_BRACKET + '|대표 대사:';
+  var SEC_SPLIT_RE = new RegExp('\\s+(·\\s+)?(?=(?:' + SEC_LOOK + '))', 'g');
+  var SEC_WRAP_RE = new RegExp('^(·\\s*)?(' + SEC_BRACKET + '|대표 대사:)');
+
+  function splitSentences(str) {
+    var marked = str.replace(/([.!?…]+[”"'』」]?)(\s+)/g, '$1\u0001$2');
+    return marked.split('\u0001').map(function (s) { return s.replace(/^\s+|\s+$/g, ''); })
+      .filter(function (s) { return s.length > 0; });
+  }
+  function groupSentences(sentences, target, breakOnQuote) {
+    var paras = [], cur = '';
+    sentences.forEach(function (s) {
+      if (cur && breakOnQuote && /^[“"「『]/.test(s)) { paras.push(cur); cur = ''; }
+      cur = cur ? (cur + ' ' + s) : s;
+      if (cur.length >= target) { paras.push(cur); cur = ''; }
+    });
+    if (cur) paras.push(cur);
+    return paras;
+  }
+  /* 목록 구분 ' · '을 괄호 바깥(최상위)에서만 줄바꿈으로 바꾼다 — 괄호 안 ' · '은 그대로 둔다 */
+  function markTopLevelListBreaks(str) {
+    var out = '', depth = 0;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      if (ch === '(' || ch === '（' || ch === '[' || ch === '〈' || ch === '《') depth++;
+      else if (ch === ')' || ch === '）' || ch === ']' || ch === '〉' || ch === '》') { if (depth > 0) depth--; }
+      if (depth === 0 && ch === ' ' && str.charAt(i + 1) === '·' && str.charAt(i + 2) === ' ') {
+        out += '\u0002· '; i += 2; continue;
+      }
+      out += ch;
+    }
+    return out;
+  }
+  function formatReadableText(raw, opts) {
+    opts = opts || {};
+    var text = String(raw == null ? '' : raw)
+      .replace(/[\u200b\u200c\u200d\ufeff]/g, '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/\*\*/g, '')
+      .replace(/[ \t\f\v]+/g, ' ')
+      .replace(/ *\n */g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .replace(/^\s+|\s+$/g, '');
+    if (!text) return '';
+    var paras = [];
+    text.split(/\n+/).forEach(function (line) {
+      line = line.replace(/^\s+|\s+$/g, '');
+      if (!line) return;
+      line = line.replace(SEC_SPLIT_RE, function (m, dot) { return '\u0002' + (dot || ''); });
+      line.split('\u0002').forEach(function (sec) {
+        sec = sec.replace(/^\s+|\s+$/g, '');
+        if (!sec) return;
+        var blocks = opts.list ? markTopLevelListBreaks(sec).split('\u0002') : [sec];
+        blocks.forEach(function (piece) {
+          piece = piece.replace(/^\s+|\s+$/g, '');
+          if (!piece) return;
+          var isBullet = /^·\s/.test(piece) || piece === '·';
+          var target = isBullet ? (opts.bulletTarget || 190) : (opts.target || 130);
+          groupSentences(splitSentences(piece), target, !isBullet).forEach(function (p) {
+            paras.push({ text: p, bullet: isBullet });
+          });
+        });
+      });
+    });
+    if (!paras.length) return '';
+    return paras.map(function (p) {
+      var html = esc(p.text).replace(SEC_WRAP_RE, function (m, dot, label) {
+        return (dot ? '<span class="txt-dot">·</span> ' : '') + '<span class="txt-sec">' + label + '</span>';
+      });
+      return '<p' + (p.bullet ? ' class="txt-li"' : '') + '>' + html + '</p>';
+    }).join('');
+  }
+  /* 검증·확장용 참조 (렌더러 내부에서만 사용) */
+  window.__nbsFormatReadableText = formatReadableText;
   function shortDate(d) {
     var mm = String(d || '').split('-');
     return mm.length === 3 ? mm[1] + '.' + mm[2] : (d || '');
@@ -521,7 +606,7 @@
     modalEn.textContent = m.en;
     if (modalRole) {
       var roleLine = clean(m.tagline || m.role);
-      modalRole.textContent = roleLine;
+      modalRole.innerHTML = formatReadableText(m.tagline || m.role, { target: 120 });
       modalRole.hidden = !roleLine;
     }
     if (modalProfileLink) {
@@ -571,21 +656,23 @@
 
     if (m.features) {
       modalFeatBlock.hidden = false;
-      modalFeat.textContent = clean(m.features);
+      modalFeat.innerHTML = formatReadableText(m.features, { list: true, target: 135 });
     } else {
       modalFeatBlock.hidden = true;
+      modalFeat.innerHTML = '';
     }
 
     var stT = m.story && m.story.title ? clean(m.story.title) : '';
-    var stS = m.story && m.story.summary ? clean(m.story.summary) : '';
+    var stS = m.story && m.story.summary ? m.story.summary : '';
     if (stT || stS) {
       modalStoryBlock.hidden = false;
       modalStoryTitle.hidden = !stT;
       modalStoryTitle.textContent = stT;
-      modalStory.textContent = stS;
+      modalStory.innerHTML = formatReadableText(stS, { target: 130 });
       modalStory.hidden = !stS;
     } else {
       modalStoryBlock.hidden = true;
+      modalStory.innerHTML = '';
     }
 
     var extraStories = Array.isArray(m.extraStories) ? m.extraStories : [];
@@ -597,11 +684,11 @@
         modalExtraStoriesBox.innerHTML = extraStories.map(function (s) {
           return '<p class="story-title">' + esc(s.title || '') + '</p>' +
             (s.subtitle ? '<p class="story-sub">' + esc(s.subtitle) + '</p>' : '') +
-            (s.summary ? '<p class="story-body">' + esc(s.summary) + '</p>' : '') +
+            (s.summary ? '<div class="story-body readable-text">' + formatReadableText(s.summary, { target: 130 }) + '</div>' : '') +
             '<div class="story-parts">' + (s.parts || []).map(function (p, i) {
               return '<details class="story-part"' + (i === 0 ? ' open' : '') + '><summary><span class="part-label">' + esc(p.label || '') + '</span>' +
                 '<span class="part-title">' + esc(p.title || '') + '</span><span class="arrow" aria-hidden="true">▶</span></summary>' +
-                '<div class="part-text">' + esc(p.text || '') + '</div></details>';
+                '<div class="part-text readable-text">' + formatReadableText(p.text || '', { target: 130 }) + '</div></details>';
             }).join('') + '</div>';
         }).join('');
       } else {

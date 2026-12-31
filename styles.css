@@ -867,3 +867,24 @@ html[data-theme="light"] .ember-section .dossier-card.ember-card { border-color:
 }
 html[data-theme="light"] .ember-quote { background: rgba(249, 115, 22, 0.07); }
 .ember-roster { grid-template-columns: 1fr; }
+
+/* ============================ IMAGE SAVE PROTECTION (?v=728b) ============================
+   이미지 우클릭 저장 · 드래그 저장 · 모바일 롱프레스 저장 메뉴 최소화.
+   텍스트 입력(INPUT/TEXTAREA)과 검색·스크롤·모달/라이트박스 클릭 동작은 그대로 유지한다. */
+img,
+.mc-media, .av-media,
+.modal-figure, .modal-figure img, .modal-thumb, .modal-thumb img, .modal-media,
+.lightbox, .lightbox-scroll, .lightbox-stage, .lightbox-stage img,
+.group-inner, .group-inner img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+

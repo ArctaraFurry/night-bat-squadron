@@ -242,7 +242,7 @@
   if (foundersRow) {
     foundersRow.innerHTML = founders.map(function (m) {
       return '<button class="founder-card" type="button" data-id="' + esc(m.id) + '" aria-label="' + esc(m.ko) + ' 프로필 보기">' +
-        '<img src="' + esc(imgUrl(m.img)) + '" alt="' + esc(m.ko) + ' 일러스트" loading="lazy" decoding="async" />' +
+        '<img src="' + esc(imgUrl(m.img)) + '" alt="' + esc(m.ko) + ' 일러스트" loading="lazy" decoding="async" draggable="false" />' +
         '<span class="founder-name">' + esc(m.ko) + '<small>' + esc(m.en) + '</small></span>' +
         '</button>';
     }).join('');
@@ -255,7 +255,7 @@
       var av = m.avengers || {};
       return '<article class="avenger-card" data-id="' + esc(m.id) + '">' +
         '<div class="av-media" data-open="' + esc(m.id) + '">' +
-          '<img src="' + esc(imgUrl(m.img)) + '" alt="' + esc(m.ko) + ' — ' + esc(av.weapon || '') + ' 일러스트" loading="lazy" decoding="async" />' +
+          '<img src="' + esc(imgUrl(m.img)) + '" alt="' + esc(m.ko) + ' — ' + esc(av.weapon || '') + ' 일러스트" loading="lazy" decoding="async" draggable="false" />' +
           '<span class="mc-num" aria-hidden="true">#' + numOf[m.id] + '</span>' +
           '<span class="av-code">' + esc(av.code || 'AVENGER') + '</span>' +
         '</div>' +
@@ -275,7 +275,7 @@
   if (galGrid) {
     galGrid.innerHTML = groups.map(function (g, i) {
       return '<button class="gallery-card" type="button" data-group="' + i + '" aria-label="' + esc(g.title) + ' 크게 보기">' +
-        '<img src="' + esc(imgUrl(g.file)) + '" alt="' + esc(g.title) + ' — ' + esc(g.desc) + '" loading="lazy" decoding="async" />' +
+        '<img src="' + esc(imgUrl(g.file)) + '" alt="' + esc(g.title) + ' — ' + esc(g.desc) + '" loading="lazy" decoding="async" draggable="false" />' +
         '<span class="gc-body"><strong>' + esc(g.title) + '</strong><small>' + esc(g.desc) + ' · ' + esc(fullDate(g.date)) + '</small></span>' +
         '</button>';
     }).join('');
@@ -366,7 +366,7 @@
     var w = m.stats.wingspan || '—';
     return '<article class="member-card" data-id="' + esc(m.id) + '" tabindex="0" role="button" aria-label="' + esc(m.ko) + ' (' + esc(m.en) + ') 프로필 보기">' +
       '<div class="mc-media">' +
-        '<img src="' + esc(imgUrl(m.img)) + '" alt="' + esc(m.ko) + ' 일러스트" loading="lazy" decoding="async" />' +
+        '<img src="' + esc(imgUrl(m.img)) + '" alt="' + esc(m.ko) + ' 일러스트" loading="lazy" decoding="async" draggable="false" />' +
         '<span class="mc-num">#' + numOf[m.id] + '</span>' +
         badgeHtml(m) +
         '<span class="mc-date">' + esc(shortDate(m.date)) + '</span>' +
@@ -699,7 +699,7 @@
 
     modalThumbs.innerHTML = slides.length > 1 ? slides.map(function (s, i) {
       return '<button class="modal-thumb' + (i === 0 ? ' is-active' : '') + '" type="button" data-slide="' + i + '" aria-label="' + esc(s.caption) + ' 크게 보기">' +
-        '<img src="' + esc(s.src) + '" alt="" loading="lazy" /></button>';
+        '<img src="' + esc(s.src) + '" alt="" loading="lazy" draggable="false" /></button>';
     }).join('') : '';
 
     modalThumbs.onclick = function (e) {
@@ -833,6 +833,44 @@
   groupModal.addEventListener('close', function () {
     if (!modal.open) document.body.classList.remove('modal-open');
   });
+
+  /* --------------------------------------------- image-save protection (?v=728b)
+     이미지 우클릭 · 드래그 · Ctrl/Cmd+S 저장을 막는다. 텍스트 입력과 클릭/스크롤/검색은 그대로. */
+  var PROTECT_IMG_SEL = 'img, .mc-media, .av-media, .modal-figure, .modal-media, .modal-thumb, .lightbox, .lightbox-scroll, .lightbox-stage, .group-inner, .founder-card, .gallery-card';
+  function hardenImage(img) {
+    if (img && img.tagName === 'IMG' && img.getAttribute('draggable') !== 'false') img.setAttribute('draggable', 'false');
+  }
+  function hardenImages(scope) {
+    if (!scope) return;
+    if (scope.tagName === 'IMG') { hardenImage(scope); return; }
+    if (scope.querySelectorAll) {
+      var imgs = scope.querySelectorAll('img');
+      for (var i = 0; i < imgs.length; i++) hardenImage(imgs[i]);
+    }
+  }
+  hardenImages(document);
+  if (typeof MutationObserver === 'function' && document.body) {
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          if (added[j].nodeType === 1) hardenImages(added[j]);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  document.addEventListener('contextmenu', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'IMG' || (t.closest && t.closest(PROTECT_IMG_SEL)))) e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 's' || e.key === 'S')) e.preventDefault();
+  }, true);
 
   /* -------------------------------------------------------------------- init */
   renderChips();

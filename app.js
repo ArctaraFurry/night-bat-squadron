@@ -130,7 +130,7 @@
       themeBtn.querySelector('.tt-label').textContent = isLight ? '다크 모드' : '라이트 모드';
       themeBtn.setAttribute('aria-pressed', String(isLight));
     }
-    if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f2f5fb' : '#05070f');
+    if (themeMeta) themeMeta.setAttribute('content', isLight ? '#fff3f7' : '#140d18');
   }
   var savedTheme = null;
   try { savedTheme = localStorage.getItem('nightbat-theme'); } catch (e) { savedTheme = null; }
